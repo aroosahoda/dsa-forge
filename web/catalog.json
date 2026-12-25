@@ -1,0 +1,2038 @@
+{
+  "topics": [
+    {
+      "id": "foundation",
+      "title": "Foundations",
+      "phase": "Start here",
+      "subtitle": "Complexity, loops, recursion & invariants",
+      "lesson": "Big-O measures growth, not a stopwatch. Track the dominant repeated work and auxiliary storage; describe the invariant before coding.",
+      "exercise": "Analyze nested vs sequential loops; identify early exits; trace recursion."
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays & hashing",
+      "phase": "Core patterns",
+      "subtitle": "Frequency maps, prefix sums & indexing",
+      "lesson": "Use a frequency map when you repeatedly need membership or counts. Prefix sums trade an initial pass for fast range queries.",
+      "exercise": "Choose a set, map, or prefix array; practice duplicates and empty inputs."
+    },
+    {
+      "id": "pointers",
+      "title": "Two pointers",
+      "phase": "Core patterns",
+      "subtitle": "Sorted pairs, partitioning & compression",
+      "lesson": "Use two indices whose movement can safely discard candidates. State why a discarded candidate cannot improve the answer.",
+      "exercise": "Trace left/right movement on sorted arrays and strings."
+    },
+    {
+      "id": "windows",
+      "title": "Sliding window",
+      "phase": "Core patterns",
+      "subtitle": "Fixed and variable length windows",
+      "lesson": "Maintain a valid contiguous range and update only the entering and leaving elements. Shrink while your invariant is violated.",
+      "exercise": "Contrast fixed length windows with frequency-based constraints."
+    },
+    {
+      "id": "search",
+      "title": "Binary search",
+      "phase": "Core patterns",
+      "subtitle": "Boundaries & monotone predicates",
+      "lesson": "Binary search needs a monotone decision. Define a closed or half-open interval, update bounds consistently, and test absent values.",
+      "exercise": "Practice lower bound, upper bound and search on answer."
+    },
+    {
+      "id": "sort",
+      "title": "Sorting & intervals",
+      "phase": "Core patterns",
+      "subtitle": "Ordering, merging & sweep lines",
+      "lesson": "Sorting often exposes adjacency. For intervals, order by start time and merge against the last accumulated interval.",
+      "exercise": "Compare O(n log n) sorting with linear counting when values are bounded."
+    },
+    {
+      "id": "strings",
+      "title": "Strings",
+      "phase": "Core patterns",
+      "subtitle": "Character counts, substring matching & parsing",
+      "lesson": "A string problem is often an array invariant plus careful character handling. Normalize only when required by the task.",
+      "exercise": "Track counts and boundaries; test empty strings and repeated characters."
+    },
+    {
+      "id": "linked",
+      "title": "Linked lists",
+      "phase": "Data structures",
+      "subtitle": "Pointer rewiring & fast/slow pointers",
+      "lesson": "Save the next pointer before rewiring. Draw nodes and aliases. A dummy head can simplify insertion or deletion at the beginning.",
+      "exercise": "Reverse links, detect cycles, and merge ordered chains."
+    },
+    {
+      "id": "stacks",
+      "title": "Stacks & queues",
+      "phase": "Data structures",
+      "subtitle": "Monotonic stacks, BFS queues & parsing",
+      "lesson": "A stack handles the most recent unresolved item; a queue handles the earliest. Keep a monotonic stack when candidates become obsolete.",
+      "exercise": "Trace pushes and pops; compare ordinary and monotonic stacks."
+    },
+    {
+      "id": "trees",
+      "title": "Trees & BST",
+      "phase": "Data structures",
+      "subtitle": "Traversals, recursion & ordered search",
+      "lesson": "Define what each recursive call returns. In a BST, value bounds matter across entire subtrees, not just direct children.",
+      "exercise": "Implement preorder/inorder/postorder, level traversal and subtree summaries."
+    },
+    {
+      "id": "heaps",
+      "title": "Heaps & priority queues",
+      "phase": "Data structures",
+      "subtitle": "Top-k, streaming & scheduling",
+      "lesson": "Use a heap when you repeatedly need the smallest or largest item. A size-k heap bounds memory for streaming top-k.",
+      "exercise": "Practice heap size invariants and tie-breaking."
+    },
+    {
+      "id": "backtracking",
+      "title": "Backtracking",
+      "phase": "Algorithm design",
+      "subtitle": "Subsets, permutations & pruning",
+      "lesson": "Choose a candidate, recurse, undo. Put immutable copies into results. Prune only when no continuation can be valid.",
+      "exercise": "Draw a decision tree; distinguish choices from state."
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs",
+      "phase": "Algorithm design",
+      "subtitle": "BFS, DFS, topological sort & union-find",
+      "lesson": "Represent edges explicitly. Mark vertices when enqueuing in BFS; use a three-state DFS or indegree for directed dependencies.",
+      "exercise": "Traverse disconnected graphs and detect cyclic dependencies."
+    },
+    {
+      "id": "greedy",
+      "title": "Greedy algorithms",
+      "phase": "Algorithm design",
+      "subtitle": "Local decisions & exchange arguments",
+      "lesson": "A locally optimal action is safe only if you can justify that it preserves an optimal completion. Try finding a counterexample first.",
+      "exercise": "Compare interval scheduling and reachability with DP alternatives."
+    },
+    {
+      "id": "dp",
+      "title": "Dynamic programming",
+      "phase": "Algorithm design",
+      "subtitle": "States, transitions & space optimization",
+      "lesson": "Define a state that captures all relevant past information. Write base cases, transitions and evaluation order before optimizing storage.",
+      "exercise": "Start with memoization, then tabulation and rolling state."
+    },
+    {
+      "id": "bits",
+      "title": "Bit manipulation",
+      "phase": "Advanced",
+      "subtitle": "Masks, XOR & binary representations",
+      "lesson": "A bit mask compactly represents a set. XOR cancels equal values; AND tests shared bits. Be careful with signed representations.",
+      "exercise": "Practice checking, setting, clearing and toggling bits."
+    },
+    {
+      "id": "tries",
+      "title": "Tries & advanced structures",
+      "phase": "Advanced",
+      "subtitle": "Prefix trees, indexed sums & segment trees",
+      "lesson": "Share common prefixes in a trie. For dynamic range queries, maintain aggregate information instead of recomputing the full range.",
+      "exercise": "Distinguish prefix lookup from exact word search; update aggregates."
+    },
+    {
+      "id": "mixed",
+      "title": "Interview simulations",
+      "phase": "Advanced",
+      "subtitle": "Pattern recognition & mixed practice",
+      "lesson": "Read constraints first, propose a baseline, identify repeated computation, then choose the appropriate technique. Explain correctness and complexity.",
+      "exercise": "Practice without visible tags, then review mistakes and revisit cold."
+    }
+  ],
+  "problems": [
+    {
+      "id": "local:rewire-badge-chain",
+      "topic": "linked",
+      "difficulty": "Medium",
+      "title": "Rewire a badge chain",
+      "platform": "local",
+      "statement": "A linked chain uses zero-based node indices and -1 for null. Given nexts and head, reverse all links in the reachable acyclic chain. Return [new head, updated nexts list]. Nodes outside the reachable chain should remain unchanged.",
+      "args": "nexts, head",
+      "hints": [
+        "The previous node starts at -1, the null sentinel.",
+        "Store nexts[current] before overwriting it; redirect to previous, then advance.",
+        "At loop end previous is the new head. O(number of reachable nodes) time; copying costs O(n) storage."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              -1
+            ],
+            0
+          ],
+          "expected": [
+            2,
+            [
+              -1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              -1,
+              2,
+              -1
+            ],
+            1
+          ],
+          "expected": [
+            2,
+            [
+              -1,
+              -1,
+              1
+            ]
+          ]
+        },
+        {
+          "args": [
+            [],
+            -1
+          ],
+          "expected": [
+            -1,
+            []
+          ]
+        }
+      ],
+      "starter": {
+        "python": "def solve(nexts, head):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(nexts, head) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(nexts, head):\n    links = nexts[:]\n    prev, cur = -1, head\n    while cur != -1:\n        nxt = links[cur]\n        links[cur] = prev\n        prev, cur = cur, nxt\n    return [prev, links]\n",
+        "javascript": "function solve(nexts, head) {\n  const links = [...nexts];\n  let prev = -1, cur = head;\n  while(cur !== -1) { const nxt = links[cur]; links[cur] = prev; prev = cur; cur = nxt; }\n  return [prev, links];\n}\n"
+      }
+    },
+    {
+      "id": "local:best-budget-block",
+      "topic": "mixed",
+      "difficulty": "Medium",
+      "title": "Best budget block",
+      "platform": "local",
+      "statement": "You have nonnegative task costs and a nonnegative budget. Return the longest contiguous block of tasks whose total cost is at most budget. Return zero if no block qualifies.",
+      "args": "costs, budget",
+      "hints": [
+        "Can you maintain an efficient contiguous candidate rather than enumerate every subarray?",
+        "Expand right and add its cost. Move left while the cost exceeds the budget.",
+        "Update the best window after restoring validity; nonnegative costs make shrinking safe. O(n) time."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              1,
+              3,
+              1,
+              1
+            ],
+            5
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              8,
+              9
+            ],
+            2
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              1
+            ],
+            0
+          ],
+          "expected": 2
+        }
+      ],
+      "starter": {
+        "python": "def solve(costs, budget):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(costs, budget) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(costs, budget):\n    left = total = best = 0\n    for right, value in enumerate(costs):\n        total += value\n        while total > budget:\n            total -= costs[left]\n            left += 1\n        best = max(best, right-left+1)\n    return best\n",
+        "javascript": "function solve(costs, budget) {\n  let left=0,total=0,best=0;\n  for(let right=0;right<costs.length;right++){total+=costs[right];while(total>budget){total-=costs[left++];}best=Math.max(best,right-left+1);}return best;\n}\n"
+      }
+    },
+    {
+      "id": "local:autocomplete-count",
+      "topic": "tries",
+      "difficulty": "Easy",
+      "title": "Autocomplete count",
+      "platform": "local",
+      "statement": "Given a list of words and a prefix, count list entries beginning with that prefix, including duplicates.",
+      "args": "words, prefix",
+      "hints": [
+        "For a single query, a linear scan is enough.",
+        "Count matches using prefix testing.",
+        "For many queries, a prefix trie with subtree counts avoids repeated scans."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              "dew",
+              "desk",
+              "de",
+              "cat"
+            ],
+            "de"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              "a",
+              "ab",
+              "a"
+            ],
+            "a"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [],
+            ""
+          ],
+          "expected": 0
+        }
+      ],
+      "starter": {
+        "python": "def solve(words, prefix):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(words, prefix) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(words, prefix):\n    return sum(w.startswith(prefix) for w in words)\n",
+        "javascript": "function solve(words, prefix) {\n  return words.filter(w=>w.startsWith(prefix)).length;\n}\n"
+      }
+    },
+    {
+      "id": "local:toggle-checklist-item",
+      "topic": "bits",
+      "difficulty": "Easy",
+      "title": "Toggle checklist item",
+      "platform": "local",
+      "statement": "Given an unsigned 16-bit mask and bit index 0–15, toggle that bit and return the new mask.",
+      "args": "mask, index",
+      "hints": [
+        "Build a mask with a single set bit.",
+        "Left-shift 1 by the index.",
+        "XOR toggles exactly that bit. O(1)."
+      ],
+      "tests": [
+        {
+          "args": [
+            0,
+            3
+          ],
+          "expected": 8
+        },
+        {
+          "args": [
+            8,
+            3
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            7,
+            1
+          ],
+          "expected": 5
+        }
+      ],
+      "starter": {
+        "python": "def solve(mask, index):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(mask, index) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(mask, index):\n    return mask ^ (1 << index)\n",
+        "javascript": "function solve(mask, index) {\n  return mask ^ (1 << index);\n}\n"
+      }
+    },
+    {
+      "id": "local:rest-day-reward",
+      "topic": "dp",
+      "difficulty": "Medium",
+      "title": "Rest-day reward",
+      "platform": "local",
+      "statement": "Given nonnegative daily rewards, return the maximum total if no adjacent days may both be chosen.",
+      "args": "rewards",
+      "hints": [
+        "Define best score for a prefix.",
+        "Either skip today's reward or add it to the best prefix ending two days earlier.",
+        "Keep two rolling states. O(n) time, O(1) space."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              1,
+              7,
+              3
+            ]
+          ],
+          "expected": 11
+        },
+        {
+          "args": [
+            [
+              3,
+              5,
+              1,
+              8
+            ]
+          ],
+          "expected": 13
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        }
+      ],
+      "starter": {
+        "python": "def solve(rewards):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(rewards) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(rewards):\n    a=b=0\n    for r in rewards: a,b=b,max(b,a+r)\n    return b\n",
+        "javascript": "function solve(rewards) {\n  let a=0,b=0;for(const r of rewards){[a,b]=[b,Math.max(b,a+r)];}return b;\n}\n"
+      }
+    },
+    {
+      "id": "local:workshop-schedule",
+      "topic": "greedy",
+      "difficulty": "Medium",
+      "title": "Workshop schedule",
+      "platform": "local",
+      "statement": "Return the maximum number of non-overlapping workshops, allowing an ending time to equal the next starting time. Every interval has start < end.",
+      "args": "sessions",
+      "hints": [
+        "Which selected workshop finishes earliest?",
+        "Sort by end time and pick a workshop whenever it starts after or at the last ending.",
+        "An exchange argument establishes optimality. O(n log n)."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              [
+                3,
+                4
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        }
+      ],
+      "starter": {
+        "python": "def solve(sessions):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(sessions) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(sessions):\n    end = float('-inf'); count = 0\n    for a,b in sorted(sessions,key=lambda s:s[1]):\n        if a >= end: count += 1; end = b\n    return count\n",
+        "javascript": "function solve(sessions) {\n  let end=-Infinity,count=0;for(const [a,b] of [...sessions].sort((x,y)=>x[1]-y[1])){if(a>=end){count++;end=b;}}return count;\n}\n"
+      }
+    },
+    {
+      "id": "local:connected-laboratories",
+      "topic": "graphs",
+      "difficulty": "Medium",
+      "title": "Connected laboratories",
+      "platform": "local",
+      "statement": "Given n vertices numbered 0..n-1 and undirected edges, return the number of connected components.",
+      "args": "n, edges",
+      "hints": [
+        "Build an adjacency list.",
+        "For each unseen vertex, start DFS/BFS and increase the component count.",
+        "Mark as soon as you discover a vertex. O(V+E)."
+      ],
+      "tests": [
+        {
+          "args": [
+            5,
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            3,
+            []
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            0,
+            []
+          ],
+          "expected": 0
+        }
+      ],
+      "starter": {
+        "python": "def solve(n, edges):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(n, edges) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(n, edges):\n    adj=[[] for _ in range(n)]\n    for a,b in edges: adj[a].append(b); adj[b].append(a)\n    seen=set(); total=0\n    for v in range(n):\n        if v in seen: continue\n        total+=1; stack=[v]; seen.add(v)\n        while stack:\n            for w in adj[stack.pop()]:\n                if w not in seen: seen.add(w); stack.append(w)\n    return total\n",
+        "javascript": "function solve(n, edges) {\n  const adj=Array.from({length:n},()=>[]);for(const [a,b] of edges){adj[a].push(b);adj[b].push(a);}const seen=new Set();let total=0;for(let v=0;v<n;v++){if(seen.has(v))continue;total++;const stack=[v];seen.add(v);while(stack.length){for(const w of adj[stack.pop()])if(!seen.has(w)){seen.add(w);stack.push(w);}}}return total;\n}\n"
+      }
+    },
+    {
+      "id": "local:binary-access-codes",
+      "topic": "backtracking",
+      "difficulty": "Medium",
+      "title": "Binary access codes",
+      "platform": "local",
+      "statement": "Return every string of n binary digits in lexical order; n is between 0 and 10.",
+      "args": "n",
+      "hints": [
+        "Draw a tree with two choices per position.",
+        "Append 0, recurse, then append 1 and recurse.",
+        "When length is n, record the string. O(n·2^n)."
+      ],
+      "tests": [
+        {
+          "args": [
+            2
+          ],
+          "expected": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ]
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": [
+            ""
+          ]
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "starter": {
+        "python": "def solve(n):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(n) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(n):\n    out = []\n    def visit(path):\n        if len(path) == n: out.append(path); return\n        visit(path+'0'); visit(path+'1')\n    visit('')\n    return out\n",
+        "javascript": "function solve(n) {\n  const out=[];function visit(p){if(p.length===n){out.push(p);return;}visit(p+'0');visit(p+'1');}visit('');return out;\n}\n"
+      }
+    },
+    {
+      "id": "local:best-scores-summary",
+      "topic": "heaps",
+      "difficulty": "Medium",
+      "title": "Best scores summary",
+      "platform": "local",
+      "statement": "Return the k largest scores in descending order (k may be zero).",
+      "args": "scores, k",
+      "hints": [
+        "A full sort is a baseline.",
+        "For large streams, keep a min heap of only k items.",
+        "Return the retained items in descending order."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              5,
+              1,
+              9,
+              8,
+              4
+            ],
+            3
+          ],
+          "expected": [
+            9,
+            8,
+            5
+          ]
+        },
+        {
+          "args": [
+            [
+              4,
+              4,
+              2
+            ],
+            2
+          ],
+          "expected": [
+            4,
+            4
+          ]
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            0
+          ],
+          "expected": []
+        }
+      ],
+      "starter": {
+        "python": "def solve(scores, k):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(scores, k) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(scores, k):\n    import heapq\n    return heapq.nlargest(k, scores)\n",
+        "javascript": "function solve(scores, k) {\n  return [...scores].sort((a,b)=>b-a).slice(0,k);\n}\n"
+      }
+    },
+    {
+      "id": "local:organization-height",
+      "topic": "trees",
+      "difficulty": "Medium",
+      "title": "Organization height",
+      "platform": "local",
+      "statement": "Given a nested tree represented as a list of child trees, return its height in nodes. An empty child list represents a leaf.",
+      "args": "tree",
+      "hints": [
+        "An empty child list is a leaf of height one.",
+        "Recursively compute child heights.",
+        "Return one plus the greatest child height. O(n)."
+      ],
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              [],
+              [
+                []
+              ]
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              [
+                []
+              ]
+            ]
+          ],
+          "expected": 3
+        }
+      ],
+      "starter": {
+        "python": "def solve(tree):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(tree) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(tree):\n    return 1 + max((solve(child) for child in tree),default=0)\n",
+        "javascript": "function solve(tree) {\n  return 1+Math.max(0,...tree.map(solve));\n}\n"
+      }
+    },
+    {
+      "id": "local:undo-log-depth",
+      "topic": "stacks",
+      "difficulty": "Easy",
+      "title": "Undo log depth",
+      "platform": "local",
+      "statement": "Given operations + and -, representing push and pop, return the maximum stack size; popping an empty stack has no effect.",
+      "args": "operations",
+      "hints": [
+        "You need the depth, not the actual items.",
+        "Increment on push, decrease with a lower bound of zero on pop.",
+        "Update the maximum after each operation. O(n)."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              "+",
+              "+",
+              "-",
+              "+"
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              "-",
+              "-"
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        }
+      ],
+      "starter": {
+        "python": "def solve(operations):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(operations) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(operations):\n    depth = best = 0\n    for op in operations:\n        depth = depth + 1 if op == '+' else max(0, depth-1)\n        best = max(best, depth)\n    return best\n",
+        "javascript": "function solve(operations) {\n  let depth=0,best=0;for(const op of operations){depth=op==='+'?depth+1:Math.max(0,depth-1);best=Math.max(best,depth);}return best;\n}\n"
+      }
+    },
+    {
+      "id": "local:same-tile-inventory",
+      "topic": "strings",
+      "difficulty": "Easy",
+      "title": "Same tile inventory",
+      "platform": "local",
+      "statement": "Return whether two strings contain the same multiset of lowercase ASCII letters.",
+      "args": "a, b",
+      "hints": [
+        "Ordering is irrelevant.",
+        "Compare counts of letters, or compare sorted copies.",
+        "Duplicates must affect the result."
+      ],
+      "tests": [
+        {
+          "args": [
+            "listen",
+            "silent"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "aab",
+            "abb"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "",
+            ""
+          ],
+          "expected": true
+        }
+      ],
+      "starter": {
+        "python": "def solve(a, b):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(a, b) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(a, b):\n    return sorted(a) == sorted(b)\n",
+        "javascript": "function solve(a, b) {\n  return [...a].sort().join('') === [...b].sort().join('');\n}\n"
+      }
+    },
+    {
+      "id": "local:merge-library-bookings",
+      "topic": "sort",
+      "difficulty": "Medium",
+      "title": "Merge library bookings",
+      "platform": "local",
+      "statement": "Merge overlapping or touching time intervals and return the ascending merged intervals.",
+      "args": "bookings",
+      "hints": [
+        "Sort by starting time.",
+        "Compare each start against the end of the last result.",
+        "Merge using max(end), or append a copy. O(n log n)."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              [
+                4,
+                7
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                3,
+                5
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              7
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              7
+            ]
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ],
+      "starter": {
+        "python": "def solve(bookings):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(bookings) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(bookings):\n    out = []\n    for a,b in sorted(bookings):\n        if out and a <= out[-1][1]: out[-1][1] = max(out[-1][1],b)\n        else: out.append([a,b])\n    return out\n",
+        "javascript": "function solve(bookings) {\n  const out=[];\n  for(const [a,b] of [...bookings].sort((x,y)=>x[0]-y[0])){if(out.length&&a<=out.at(-1)[1])out.at(-1)[1]=Math.max(out.at(-1)[1],b);else out.push([a,b]);}return out;\n}\n"
+      }
+    },
+    {
+      "id": "local:first-available-locker",
+      "topic": "search",
+      "difficulty": "Easy",
+      "title": "First available locker",
+      "platform": "local",
+      "statement": "For sorted locker numbers, return the index of the first value greater than or equal to target, or length if none.",
+      "args": "lockers, target",
+      "hints": [
+        "Treat the answer as a boundary.",
+        "Keep a half-open interval [lo, hi); a qualifying midpoint becomes hi.",
+        "Return lo when boundaries coincide. O(log n)."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              4,
+              4,
+              8
+            ],
+            4
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              1,
+              3
+            ],
+            9
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [],
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "starter": {
+        "python": "def solve(lockers, target):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(lockers, target) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(lockers, target):\n    lo, hi = 0, len(lockers)\n    while lo < hi:\n        mid = (lo + hi)//2\n        if lockers[mid] < target: lo = mid+1\n        else: hi = mid\n    return lo\n",
+        "javascript": "function solve(lockers, target) {\n  let lo=0,hi=lockers.length;\n  while(lo<hi){const m=Math.floor((lo+hi)/2);if(lockers[m]<target)lo=m+1;else hi=m;}return lo;\n}\n"
+      }
+    },
+    {
+      "id": "local:busiest-study-interval",
+      "topic": "windows",
+      "difficulty": "Medium",
+      "title": "Busiest study interval",
+      "platform": "local",
+      "statement": "For a nonempty array of session counts and 1 ≤ k ≤ length, return the largest sum in any contiguous block of k days.",
+      "args": "days, k",
+      "hints": [
+        "Calculate the first block once.",
+        "Slide right by adding the entering value and subtracting the leaving value.",
+        "Track the maximum starting with the first sum. O(n) time."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              4,
+              2,
+              7,
+              1
+            ],
+            2
+          ],
+          "expected": 9
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1,
+              -8
+            ],
+            1
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              2,
+              3,
+              4
+            ],
+            3
+          ],
+          "expected": 9
+        }
+      ],
+      "starter": {
+        "python": "def solve(days, k):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(days, k) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(days, k):\n    s = sum(days[:k])\n    best = s\n    for i in range(k, len(days)):\n        s += days[i] - days[i-k]\n        best = max(best, s)\n    return best\n",
+        "javascript": "function solve(days, k) {\n  let s=days.slice(0,k).reduce((a,b)=>a+b,0), best=s;\n  for(let i=k;i<days.length;i++){s+=days[i]-days[i-k];best=Math.max(best,s);}return best;\n}\n"
+      }
+    },
+    {
+      "id": "local:pair-at-the-gate",
+      "topic": "pointers",
+      "difficulty": "Easy",
+      "title": "Pair at the gate",
+      "platform": "local",
+      "statement": "Given ascending integer weights, return whether two distinct positions sum to a limit.",
+      "args": "weights, limit",
+      "hints": [
+        "Start with the smallest and largest weight.",
+        "If the sum is too small, move the left pointer inward; otherwise move right inward.",
+        "Stop when pointers meet. O(n) time, O(1) extra space."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              3,
+              7,
+              9
+            ],
+            10
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            8
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            [
+              4
+            ],
+            8
+          ],
+          "expected": false
+        }
+      ],
+      "starter": {
+        "python": "def solve(weights, limit):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(weights, limit) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(weights, limit):\n    l, r = 0, len(weights)-1\n    while l < r:\n        s = weights[l] + weights[r]\n        if s == limit: return True\n        if s < limit: l += 1\n        else: r -= 1\n    return False\n",
+        "javascript": "function solve(weights, limit) {\n  let l=0,r=weights.length-1;\n  while(l<r){ const s=weights[l]+weights[r]; if(s===limit)return true; if(s<limit)l++;else r--; }\n  return false;\n}\n"
+      }
+    },
+    {
+      "id": "local:first-recurring-badge",
+      "topic": "arrays",
+      "difficulty": "Easy",
+      "title": "First recurring badge",
+      "platform": "local",
+      "statement": "Return the first ID encountered for the second time, or null if every ID is unique.",
+      "args": "ids",
+      "hints": [
+        "What history must you remember?",
+        "Use a set of IDs already seen; before adding, check membership.",
+        "Return immediately on a match. O(n) expected time."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              8,
+              3,
+              8,
+              3
+            ]
+          ],
+          "expected": 8
+        },
+        {
+          "args": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "expected": null
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": null
+        }
+      ],
+      "starter": {
+        "python": "def solve(ids):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(ids) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(ids):\n    seen = set()\n    for x in ids:\n        if x in seen: return x\n        seen.add(x)\n    return None\n",
+        "javascript": "function solve(ids) {\n  const seen = new Set();\n  for (const x of ids) { if (seen.has(x)) return x; seen.add(x); }\n  return null;\n}\n"
+      }
+    },
+    {
+      "id": "local:count-cold-mornings",
+      "topic": "foundation",
+      "difficulty": "Easy",
+      "title": "Count cold mornings",
+      "platform": "local",
+      "statement": "Return how many readings are strictly below a threshold.",
+      "args": "readings, limit",
+      "hints": [
+        "Start a counter at zero.",
+        "Visit each reading once; increment only if it is smaller than limit.",
+        "Return the counter. O(n) time, O(1) space."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              8,
+              -1,
+              5
+            ],
+            5
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [],
+            7
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              5,
+              5
+            ],
+            5
+          ],
+          "expected": 0
+        }
+      ],
+      "starter": {
+        "python": "def solve(readings, limit):\n    # Write your solution here\n    pass\n",
+        "javascript": "function solve(readings, limit) {\n  // Write your solution here\n}\n"
+      },
+      "solution": {
+        "python": "def solve(readings, limit):\n    return sum(v < limit for v in readings)\n",
+        "javascript": "function solve(readings, limit) {\n  return readings.filter(v => v < limit).length;\n}\n"
+      }
+    },
+    {
+      "id": "lc:running-sum-of-1d-array",
+      "topic": "foundation",
+      "difficulty": "Easy",
+      "title": "Running Sum of 1d Array",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/running-sum-of-1d-array/",
+      "hints": [
+        "What can you carry forward from the previous position?",
+        "Maintain a cumulative total, updating each index once.",
+        "O(n) time; O(1) extra space in-place."
+      ]
+    },
+    {
+      "id": "lc:fibonacci-number",
+      "topic": "foundation",
+      "difficulty": "Easy",
+      "title": "Fibonacci Number",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/fibonacci-number/",
+      "hints": [
+        "Compare repeated recursive calls with reused results.",
+        "Keep the two most recent values and update them together.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:valid-palindrome",
+      "topic": "foundation",
+      "difficulty": "Easy",
+      "title": "Valid Palindrome",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/valid-palindrome/",
+      "hints": [
+        "Which characters matter under the stated rules?",
+        "Compare normalized characters from both ends until pointers cross.",
+        "O(n) time; avoid building a second string if memory matters."
+      ]
+    },
+    {
+      "id": "lc:two-sum",
+      "topic": "arrays",
+      "difficulty": "Easy",
+      "title": "Two Sum",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/two-sum/",
+      "hints": [
+        "What lookup would replace the inner loop?",
+        "Scan once, checking for the complement among previously seen values before inserting.",
+        "O(n) expected time; O(n) space."
+      ]
+    },
+    {
+      "id": "lc:contains-duplicate",
+      "topic": "arrays",
+      "difficulty": "Easy",
+      "title": "Contains Duplicate",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/contains-duplicate/",
+      "hints": [
+        "Do you need the positions or simply membership?",
+        "Maintain a set; stop if a value already exists.",
+        "O(n) expected time, O(n) space."
+      ]
+    },
+    {
+      "id": "lc:product-of-array-except-self",
+      "topic": "arrays",
+      "difficulty": "Medium",
+      "title": "Product of Array Except Self",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/product-of-array-except-self/",
+      "hints": [
+        "Split the product around each index.",
+        "Write prefix products, then multiply by a running suffix product.",
+        "O(n) time; O(1) extra space excluding output."
+      ]
+    },
+    {
+      "id": "lc:subarray-sum-equals-k",
+      "topic": "arrays",
+      "difficulty": "Medium",
+      "title": "Subarray Sum Equals K",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "hints": [
+        "How can two prefix sums encode a contiguous range?",
+        "Count earlier prefix totals equal to current total minus target; initialize the zero prefix count.",
+        "O(n) expected time, O(n) space."
+      ]
+    },
+    {
+      "id": "lc:3sum",
+      "topic": "pointers",
+      "difficulty": "Medium",
+      "title": "3Sum",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/3sum/",
+      "hints": [
+        "Can sorting reduce one dimension of the search?",
+        "Fix one value, sweep the remaining range, then skip duplicates carefully.",
+        "O(n²) time after sorting."
+      ]
+    },
+    {
+      "id": "lc:container-with-most-water",
+      "topic": "pointers",
+      "difficulty": "Medium",
+      "title": "Container With Most Water",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/container-with-most-water/",
+      "hints": [
+        "Which endpoint limits the current height?",
+        "Move the shorter side: retaining it while shrinking width cannot improve the bound.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:move-zeroes",
+      "topic": "pointers",
+      "difficulty": "Easy",
+      "title": "Move Zeroes",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/move-zeroes/",
+      "hints": [
+        "Separate the read index from the next write location.",
+        "Compact nonzero entries in order, then fill unused slots with zeros.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:maximum-average-subarray-i",
+      "topic": "windows",
+      "difficulty": "Easy",
+      "title": "Maximum Average Subarray I",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
+      "hints": [
+        "Only two elements change between adjacent fixed windows.",
+        "Track the sum, subtract the old left element and add the new right element.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:longest-substring-without-repeating-characters",
+      "topic": "windows",
+      "difficulty": "Medium",
+      "title": "Longest Substring Without Repeating Characters",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "hints": [
+        "Maintain a window with unique characters.",
+        "Extend right, shrink left until the duplicate disappears, track best length.",
+        "O(n) time, O(alphabet) space."
+      ]
+    },
+    {
+      "id": "lc:minimum-window-substring",
+      "topic": "windows",
+      "difficulty": "Hard",
+      "title": "Minimum Window Substring",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/minimum-window-substring/",
+      "hints": [
+        "What counts determine whether a window satisfies the target?",
+        "Track needed counts and satisfied distinct requirements; shrink while valid.",
+        "O(n+m) time, frequency-map space."
+      ]
+    },
+    {
+      "id": "lc:binary-search",
+      "topic": "search",
+      "difficulty": "Easy",
+      "title": "Binary Search",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/binary-search/",
+      "hints": [
+        "What is the invariant for your active interval?",
+        "Compare midpoint, discard the half that cannot contain target, stop when interval is empty.",
+        "O(log n) time, O(1) iterative space."
+      ]
+    },
+    {
+      "id": "lc:search-in-rotated-sorted-array",
+      "topic": "search",
+      "difficulty": "Medium",
+      "title": "Search in Rotated Sorted Array",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "hints": [
+        "At least one half is normally sorted.",
+        "Use midpoint and endpoint values to identify a sorted half and test target range.",
+        "O(log n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:koko-eating-bananas",
+      "topic": "search",
+      "difficulty": "Medium",
+      "title": "Koko Eating Bananas",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/koko-eating-bananas/",
+      "hints": [
+        "Can feasibility become only easier as the rate grows?",
+        "Binary search over possible rates and evaluate a candidate using ceiling division.",
+        "O(n log M) time; M is the search range."
+      ]
+    },
+    {
+      "id": "lc:merge-intervals",
+      "topic": "sort",
+      "difficulty": "Medium",
+      "title": "Merge Intervals",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/merge-intervals/",
+      "hints": [
+        "Ordering by the left endpoint makes overlaps adjacent.",
+        "Sort; extend the last merged interval if it overlaps, otherwise append.",
+        "O(n log n) time; output O(n)."
+      ]
+    },
+    {
+      "id": "lc:insert-interval",
+      "topic": "sort",
+      "difficulty": "Medium",
+      "title": "Insert Interval",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/insert-interval/",
+      "hints": [
+        "Separate intervals strictly before, overlapping, and after.",
+        "Append preceding intervals, merge every overlap, append the rest.",
+        "O(n) time, O(n) output."
+      ]
+    },
+    {
+      "id": "lc:sort-colors",
+      "topic": "sort",
+      "difficulty": "Medium",
+      "title": "Sort Colors",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/sort-colors/",
+      "hints": [
+        "Try maintaining three partitions instead of sorting repeatedly.",
+        "Use low, current, high pointers; recheck swapped-in entries from the right.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:valid-anagram",
+      "topic": "strings",
+      "difficulty": "Easy",
+      "title": "Valid Anagram",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/valid-anagram/",
+      "hints": [
+        "Compare frequency rather than order.",
+        "Count symbols from one string and decrement for the other; check all counts.",
+        "O(n) time, alphabet-dependent space."
+      ]
+    },
+    {
+      "id": "lc:group-anagrams",
+      "topic": "strings",
+      "difficulty": "Medium",
+      "title": "Group Anagrams",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/group-anagrams/",
+      "hints": [
+        "Find a common key for strings containing the same letters.",
+        "Use a sorted signature or frequency tuple and group in a map.",
+        "O(n k log k) with sorted keys."
+      ]
+    },
+    {
+      "id": "lc:longest-palindromic-substring",
+      "topic": "strings",
+      "difficulty": "Medium",
+      "title": "Longest Palindromic Substring",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+      "hints": [
+        "A palindrome expands from its center.",
+        "For each odd and even center, expand while characters match.",
+        "O(n²) time, O(1) extra space."
+      ]
+    },
+    {
+      "id": "lc:reverse-linked-list",
+      "topic": "linked",
+      "difficulty": "Easy",
+      "title": "Reverse Linked List",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/reverse-linked-list/",
+      "hints": [
+        "What must be stored before changing a link?",
+        "Keep previous, current and next; redirect current.next then advance.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:linked-list-cycle",
+      "topic": "linked",
+      "difficulty": "Easy",
+      "title": "Linked List Cycle",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/linked-list-cycle/",
+      "hints": [
+        "Two pointers can travel at different speeds.",
+        "Move one by one node and the other by two; equality inside a cycle is decisive.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:remove-nth-node-from-end-of-list",
+      "topic": "linked",
+      "difficulty": "Medium",
+      "title": "Remove Nth Node From End of List",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+      "hints": [
+        "Use a distance between two pointers.",
+        "Advance fast by n; use a dummy head and move both until fast reaches the boundary.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:valid-parentheses",
+      "topic": "stacks",
+      "difficulty": "Easy",
+      "title": "Valid Parentheses",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/valid-parentheses/",
+      "hints": [
+        "Which opening marker is most recently unmatched?",
+        "Push openings; for each closing, check the matching top; reject leftovers.",
+        "O(n) time, O(n) space."
+      ]
+    },
+    {
+      "id": "lc:daily-temperatures",
+      "topic": "stacks",
+      "difficulty": "Medium",
+      "title": "Daily Temperatures",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/daily-temperatures/",
+      "hints": [
+        "Which earlier indices are still waiting for a warmer value?",
+        "Maintain a decreasing stack of unresolved indices; pop on a warmer reading.",
+        "O(n) time, O(n) space."
+      ]
+    },
+    {
+      "id": "lc:largest-rectangle-in-histogram",
+      "topic": "stacks",
+      "difficulty": "Hard",
+      "title": "Largest Rectangle in Histogram",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+      "hints": [
+        "When can a bar no longer extend to the right?",
+        "Maintain increasing heights; a smaller height resolves rectangles with known boundaries.",
+        "O(n) time, O(n) space."
+      ]
+    },
+    {
+      "id": "lc:maximum-depth-of-binary-tree",
+      "topic": "trees",
+      "difficulty": "Easy",
+      "title": "Maximum Depth of Binary Tree",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+      "hints": [
+        "What does the answer for an empty subtree look like?",
+        "Return one plus the greater depth from left and right; null returns zero.",
+        "O(n) time, O(h) recursion space."
+      ]
+    },
+    {
+      "id": "lc:binary-tree-level-order-traversal",
+      "topic": "trees",
+      "difficulty": "Medium",
+      "title": "Binary Tree Level Order Traversal",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+      "hints": [
+        "A queue naturally processes breadth before depth.",
+        "Process exactly the current queue size for each level, enqueuing children.",
+        "O(n) time, O(w) auxiliary space."
+      ]
+    },
+    {
+      "id": "lc:validate-binary-search-tree",
+      "topic": "trees",
+      "difficulty": "Medium",
+      "title": "Validate Binary Search Tree",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+      "hints": [
+        "Parent comparisons do not constrain every descendant.",
+        "Pass allowable lower/upper bounds through recursion; tighten at each step.",
+        "O(n) time, O(h) space."
+      ]
+    },
+    {
+      "id": "lc:lowest-common-ancestor-of-a-binary-tree",
+      "topic": "trees",
+      "difficulty": "Medium",
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+      "hints": [
+        "What information could each subtree report?",
+        "Return a discovered target; if both children report a target, current node is common ancestor.",
+        "O(n) time, O(h) space."
+      ]
+    },
+    {
+      "id": "lc:kth-largest-element-in-an-array",
+      "topic": "heaps",
+      "difficulty": "Medium",
+      "title": "Kth Largest Element in an Array",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "hints": [
+        "Only the best k candidates need to remain.",
+        "Keep a min heap of size k; replace its root when a larger value arrives.",
+        "O(n log k) time, O(k) space."
+      ]
+    },
+    {
+      "id": "lc:top-k-frequent-elements",
+      "topic": "heaps",
+      "difficulty": "Medium",
+      "title": "Top K Frequent Elements",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+      "hints": [
+        "Frequency computation and ranking are separate steps.",
+        "Build counts, then use a size-k heap or frequency buckets.",
+        "O(n log k) with heap; O(n) possible with buckets."
+      ]
+    },
+    {
+      "id": "lc:find-median-from-data-stream",
+      "topic": "heaps",
+      "difficulty": "Hard",
+      "title": "Find Median from Data Stream",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+      "hints": [
+        "Split the ordered values into lower and upper halves.",
+        "Balance a max heap for the lower half and min heap for the upper half.",
+        "O(log n) insertion, O(1) median."
+      ]
+    },
+    {
+      "id": "lc:subsets",
+      "topic": "backtracking",
+      "difficulty": "Medium",
+      "title": "Subsets",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/subsets/",
+      "hints": [
+        "Each item can be included or excluded.",
+        "Recurse on the next index after choosing; copy the current path at each result.",
+        "O(n·2^n) output work."
+      ]
+    },
+    {
+      "id": "lc:permutations",
+      "topic": "backtracking",
+      "difficulty": "Medium",
+      "title": "Permutations",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/permutations/",
+      "hints": [
+        "How will you prevent reusing a position?",
+        "Mark a choice, recurse, then unmark it; copy path when complete.",
+        "O(n·n!) output work."
+      ]
+    },
+    {
+      "id": "lc:combination-sum",
+      "topic": "backtracking",
+      "difficulty": "Medium",
+      "title": "Combination Sum",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/combination-sum/",
+      "hints": [
+        "Order choices to avoid producing the same combination repeatedly.",
+        "Recurse from the current index if reuse is permitted, reducing the remaining target.",
+        "Output-sensitive exponential time."
+      ]
+    },
+    {
+      "id": "lc:number-of-islands",
+      "topic": "graphs",
+      "difficulty": "Medium",
+      "title": "Number of Islands",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/number-of-islands/",
+      "hints": [
+        "What makes each component count exactly once?",
+        "Scan the grid and flood-fill each unvisited land cell, marking all reachable land.",
+        "O(rows·cols) time and worst-case auxiliary space."
+      ]
+    },
+    {
+      "id": "lc:course-schedule",
+      "topic": "graphs",
+      "difficulty": "Medium",
+      "title": "Course Schedule",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/course-schedule/",
+      "hints": [
+        "Dependencies form a directed graph.",
+        "Use indegrees and process zero-indegree vertices; leftover nodes indicate a cycle.",
+        "O(V+E) time, O(V+E) storage."
+      ]
+    },
+    {
+      "id": "lc:rotting-oranges",
+      "topic": "graphs",
+      "difficulty": "Medium",
+      "title": "Rotting Oranges",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/rotting-oranges/",
+      "hints": [
+        "Multiple initial sources can spread simultaneously.",
+        "Place all sources in the queue initially; process layers and count remaining fresh cells.",
+        "O(rows·cols) time, O(rows·cols) space."
+      ]
+    },
+    {
+      "id": "lc:network-delay-time",
+      "topic": "graphs",
+      "difficulty": "Medium",
+      "title": "Network Delay Time",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/network-delay-time/",
+      "hints": [
+        "Edge weights change the order of exploration.",
+        "Use Dijkstra from the source for nonnegative weights; ignore stale heap entries.",
+        "O((V+E) log V) with a heap."
+      ]
+    },
+    {
+      "id": "lc:jump-game",
+      "topic": "greedy",
+      "difficulty": "Medium",
+      "title": "Jump Game",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/jump-game/",
+      "hints": [
+        "Track what is reachable instead of every route.",
+        "Sweep while indices are reachable; extend the farthest reachable boundary.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:non-overlapping-intervals",
+      "topic": "greedy",
+      "difficulty": "Medium",
+      "title": "Non-overlapping Intervals",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+      "hints": [
+        "Which kept interval leaves the most space for future intervals?",
+        "Sort by end and greedily retain compatible intervals; count deletions.",
+        "O(n log n) time."
+      ]
+    },
+    {
+      "id": "lc:gas-station",
+      "topic": "greedy",
+      "difficulty": "Medium",
+      "title": "Gas Station",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/gas-station/",
+      "hints": [
+        "What does a negative running balance imply about starting points?",
+        "Reset candidate after a failed segment; total net balance decides feasibility.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:climbing-stairs",
+      "topic": "dp",
+      "difficulty": "Easy",
+      "title": "Climbing Stairs",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/climbing-stairs/",
+      "hints": [
+        "Consider the final move into a step.",
+        "The ways to reach i come from i−1 and i−2; keep rolling counts.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:house-robber",
+      "topic": "dp",
+      "difficulty": "Medium",
+      "title": "House Robber",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/house-robber/",
+      "hints": [
+        "At a position, choose between taking or skipping.",
+        "Use max(previous best, value plus best two positions back).",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:coin-change",
+      "topic": "dp",
+      "difficulty": "Medium",
+      "title": "Coin Change",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/coin-change/",
+      "hints": [
+        "What smaller amounts can form a given amount?",
+        "Initialize amount zero, use unreachable sentinel; relax from amount−coin.",
+        "O(amount·coins) time, O(amount) space."
+      ]
+    },
+    {
+      "id": "lc:longest-increasing-subsequence",
+      "topic": "dp",
+      "difficulty": "Medium",
+      "title": "Longest Increasing Subsequence",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+      "hints": [
+        "First define a state ending at an index.",
+        "Try quadratic transitions; then consider maintaining minimum tail values via binary search.",
+        "O(n²), or O(n log n) with tails."
+      ]
+    },
+    {
+      "id": "lc:longest-common-subsequence",
+      "topic": "dp",
+      "difficulty": "Medium",
+      "title": "Longest Common Subsequence",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/longest-common-subsequence/",
+      "hints": [
+        "Compare the last characters of two prefixes.",
+        "When equal extend the shorter prefixes; otherwise take max of skipping either character.",
+        "O(nm) time; rolling rows can reduce space."
+      ]
+    },
+    {
+      "id": "lc:single-number",
+      "topic": "bits",
+      "difficulty": "Easy",
+      "title": "Single Number",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/single-number/",
+      "hints": [
+        "Which operation cancels two identical values?",
+        "XOR every value starting with zero.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:number-of-1-bits",
+      "topic": "bits",
+      "difficulty": "Easy",
+      "title": "Number of 1 Bits",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/number-of-1-bits/",
+      "hints": [
+        "What happens when you subtract one from a binary integer?",
+        "Repeatedly clear the lowest set bit with x & (x−1).",
+        "O(number of set bits) time."
+      ]
+    },
+    {
+      "id": "lc:counting-bits",
+      "topic": "bits",
+      "difficulty": "Medium",
+      "title": "Counting Bits",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/counting-bits/",
+      "hints": [
+        "Relate a number to a smaller number obtained by shifting.",
+        "Use count[i] = count[i >> 1] + (i & 1).",
+        "O(n) time, O(n) output."
+      ]
+    },
+    {
+      "id": "lc:implement-trie-prefix-tree",
+      "topic": "tries",
+      "difficulty": "Medium",
+      "title": "Implement Trie (Prefix Tree)",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+      "hints": [
+        "How can words share nodes with common prefixes?",
+        "Insert a character path, mark terminal nodes; search exact and prefix separately.",
+        "O(L) per operation for length L."
+      ]
+    },
+    {
+      "id": "lc:design-add-and-search-words-data-structure",
+      "topic": "tries",
+      "difficulty": "Medium",
+      "title": "Design Add and Search Words Data Structure",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+      "hints": [
+        "What changes when a character is a wildcard?",
+        "Use trie traversal; branch over existing children for wildcard positions.",
+        "Worst-case proportional to explored trie nodes."
+      ]
+    },
+    {
+      "id": "lc:range-sum-query-mutable",
+      "topic": "tries",
+      "difficulty": "Medium",
+      "title": "Range Sum Query - Mutable",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/range-sum-query-mutable/",
+      "hints": [
+        "Can a range sum be built from reusable aggregates?",
+        "Use a Fenwick or segment tree; update affected aggregates along the path.",
+        "O(log n) update and range query."
+      ]
+    },
+    {
+      "id": "lc:trapping-rain-water",
+      "topic": "mixed",
+      "difficulty": "Hard",
+      "title": "Trapping Rain Water",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/trapping-rain-water/",
+      "hints": [
+        "Water at an index is bounded by both sides.",
+        "Maintain left/right maximums and process the side with the smaller bound.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:maximum-subarray",
+      "topic": "mixed",
+      "difficulty": "Medium",
+      "title": "Maximum Subarray",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/maximum-subarray/",
+      "hints": [
+        "Should a negative prefix ever be kept?",
+        "At each position choose between restarting or extending the best ending here.",
+        "O(n) time, O(1) space."
+      ]
+    },
+    {
+      "id": "lc:median-of-two-sorted-arrays",
+      "topic": "mixed",
+      "difficulty": "Hard",
+      "title": "Median of Two Sorted Arrays",
+      "platform": "leetcode",
+      "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+      "hints": [
+        "Can the combined halves be formed without merging?",
+        "Binary search a partition in the shorter array; verify cross-boundary order.",
+        "O(log min(n,m)) time, O(1) space."
+      ]
+    },
+    {
+      "id": "codeforces:4A",
+      "topic": "foundation",
+      "difficulty": "Easy",
+      "title": "Watermelon",
+      "platform": "codeforces",
+      "url": "https://codeforces.com/problemset/problem/4/A",
+      "hints": [
+        "Think about parity.",
+        "Check whether two strictly positive even parts can exist.",
+        "Use a constant-time conditional."
+      ]
+    },
+    {
+      "id": "codeforces:71A",
+      "topic": "strings",
+      "difficulty": "Easy",
+      "title": "Way Too Long Words",
+      "platform": "codeforces",
+      "url": "https://codeforces.com/problemset/problem/71/A",
+      "hints": [
+        "Check the length threshold.",
+        "When abbreviation is necessary, keep boundary characters and count characters between them.",
+        "Process every word independently."
+      ]
+    },
+    {
+      "id": "codeforces:231A",
+      "topic": "arrays",
+      "difficulty": "Easy",
+      "title": "Team",
+      "platform": "codeforces",
+      "url": "https://codeforces.com/problemset/problem/231/A",
+      "hints": [
+        "Count positive responses per group.",
+        "A small sum can express a majority.",
+        "Accumulate only qualifying groups."
+      ]
+    },
+    {
+      "id": "codeforces:158A",
+      "topic": "greedy",
+      "difficulty": "Easy",
+      "title": "Next Round",
+      "platform": "codeforces",
+      "url": "https://codeforces.com/problemset/problem/158/A",
+      "hints": [
+        "Identify the threshold.",
+        "Include only positive scores meeting the threshold.",
+        "A linear scan is sufficient."
+      ]
+    },
+    {
+      "id": "codechef:START01",
+      "topic": "foundation",
+      "difficulty": "Easy",
+      "title": "Number Mirror",
+      "platform": "codechef",
+      "url": "https://www.codechef.com/problems/START01",
+      "hints": [
+        "Practice input and output.",
+        "Parse the input as the requested type.",
+        "Print the value without extra decoration."
+      ]
+    },
+    {
+      "id": "codechef:FLOW017",
+      "topic": "arrays",
+      "difficulty": "Easy",
+      "title": "Second Largest",
+      "platform": "codechef",
+      "url": "https://www.codechef.com/problems/FLOW017",
+      "hints": [
+        "Distinguish largest from middle.",
+        "For three numbers compare or sort a small list.",
+        "Handle repeated values according to the official rules."
+      ]
+    },
+    {
+      "id": "gfg:binary-search",
+      "topic": "search",
+      "difficulty": "Easy",
+      "title": "Binary Search",
+      "platform": "gfg",
+      "url": "https://www.geeksforgeeks.org/problems/binary-search-1587115620/1",
+      "hints": [
+        "Use a search interval.",
+        "Discard impossible half by comparing the midpoint.",
+        "Check the question's exact duplicate/return requirements."
+      ]
+    },
+    {
+      "id": "gfg:reverse-list",
+      "topic": "linked",
+      "difficulty": "Easy",
+      "title": "Reverse a linked list",
+      "platform": "gfg",
+      "url": "https://www.geeksforgeeks.org/problems/reverse-a-linked-list/1",
+      "hints": [
+        "Capture the next reference.",
+        "Reverse the current link then advance.",
+        "Return the new head."
+      ]
+    }
+  ]
+}
