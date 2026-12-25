@@ -1,0 +1,10 @@
+{
+  "name": "dsa-forge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first DSA training workspace",
+  "scripts": {
+    "dev": "python server.py --port 3000",
+    "test": "node tests/state.test.cjs"
+  }
+}
