@@ -1,6 +1,6 @@
-# DSA Forge
+# DSA Forge 2.0
 
-A privacy-first, local DSA training workspace for structured practice, pattern mastery, account-aware drafts, and spaced revision. Built with a dependency-free Python server and modular browser JavaScript/CSS. No cloud database, paid API key, or account credentials required.
+A local-first DSA learning and practice workspace with an original six-chapter progression path, 27 modules, 288 curated problems, 54 concept questions, 27 original runnable drills, spaced review, timed practice and account-scoped records. Built with a dependency-free Python server and browser JavaScript/CSS. No cloud database, paid API key, or platform credentials required.
 
 ## Quick start (Windows / macOS / Linux)
 
@@ -35,10 +35,13 @@ Only enable this on your own computer for code you wrote and trust. The runner e
 
 ## Training workflow
 
-- **Overview:** See real local activity, current roadmap completion, today's recommended problems and due reviews.
-- **Roadmap:** Learn 18 patterns from foundations to advanced interview topics, with 85 initial problems (18 original runnable drills + 67 external references). Reorder topics and star weak areas.
+- **Overview:** See your current chapter, real local activity, XP, daily practice and due reviews.
+- **Practice sprint:** 25-minute foundations (three easy problems), 55-minute interview drill (one easy, two medium), or 90-minute mastery mock (two medium, two hard). Timers persist across navigation/reload; record a post-sprint reflection.
+- **Learning path:** Six original chapters — Foundry, Trailblazer, Architect, Strategist, Specialist and Mastery — cover 27 modules and 288 problems (27 original runnable drills + 261 external references). Learn the concept, practice, pass a two-question checkpoint, and work toward mastery. Star weak areas or reorder your daily queue without changing the curriculum order.
+- **XP and milestones:** Easy/medium/hard curated completions earn 10/20/35 XP; passing a module checkpoint earns 25 XP. Levels increase every 100 XP. XP is derived from unique curriculum completions and checkpoints; repeating a click does not earn more. A module clears at 60% of curated problems rounded up, at least one non-easy problem if available, and a passed checkpoint. Mastery requires all curated problems plus the checkpoint. Every module remains accessible. Custom/imported non-curriculum problems do not alter the curated mastery denominator.
+- **Themes:** Ember Forge, Winter Lodge, Summer Studio, Web District (superhero-inspired), Arcane Library (wizard-school-inspired), Orbital Station and Noir Detective. All are original palettes and geometric motifs, not licensed artwork. Native staggered transitions and progress motion take inspiration from [Motion Primitives](https://motion-primitives.com), [Magic UI](https://magicui.design), and [Animate UI](https://animate-ui.com). Reduced-motion preferences are respected.
 - **Problem bank:** Filter by platform, topic, difficulty or progress; bookmark problems; add an official problem URL with your own hints.
-- **Workspace:** Original pattern briefings, three progressively revealed hints, local drafts for Python/JS/Java/C/C++, personal mistake notes, and explicit official submission handoff. The original Forge drills have Python and JavaScript tests and teaching reference solutions.
+- **Workspace:** Original pattern briefings, three progressively revealed hints, local drafts for Python/JS/Java/C/C++, personal mistake notes, and explicit official submission handoff. The 27 original Forge drills have Python and JavaScript tests and teaching reference solutions.
 - **Review queue:** Confidence-based review dates at 1, 3 and 7 days. Choose a lower confidence after an attempt when uncertain. A solved problem can be reviewed without losing its completion.
 - **Accounts:** Manage more than one handle per platform; select a handle in an external problem workspace. Each account has independent drafts, verdicts and review dates. Unlinked practice is separate; selecting "Unlinked practice" restores those drafts.
 - **Backups:** Export or import a full JSON workspace. No tracking data is committed to GitHub.
@@ -47,10 +50,11 @@ Only enable this on your own computer for code you wrote and trust. The runner e
 
 | Platform | Account tracking | Read results | Write submissions |
 | --- | --- | --- | --- |
-| LeetCode | Public profile handle, separate local drafts | Self-reported or user-supplied JSON | Official site only |
+| LeetCode | Public profile handle, separate local drafts | Self-reported or user-supplied JSON/CSV | Official site only |
 | Codeforces | Public handle | Official `user.status` API, up to the latest 1,000 submissions per explicit sync | Official site only |
-| GeeksforGeeks | Public handle | Self-reported or user-supplied JSON | Official site only |
-| CodeChef | Public handle | Self-reported or user-supplied JSON | Official site only |
+| GeeksforGeeks | Public handle | Self-reported or user-supplied JSON/CSV | Official site only |
+| CodeChef | Public handle | Self-reported or user-supplied JSON/CSV | Official site only |
+| AtCoder | Public handle | Self-reported or user-supplied JSON/CSV | Official site only |
 
 LeetCode does not expose a verified supported public API for third-party submissions. Forge does **not** scrape the platform, use session cookies, automatically submit, or claim to alter its official streak. Other platforms without a verified supported submission API use the same manual handoff. A linked profile is not authenticated ownership.
 
@@ -62,7 +66,7 @@ LeetCode's [Terms of Service](https://leetcode.com/terms/) restrict scraping. Pr
 
 ### Import your own submission records
 
-Accounts → Import results. Paste an array of records such as:
+Accounts → Import results. Paste JSON/CSV or choose a local file under 1 MB. Paste an array of records such as:
 
 ```json
 [
@@ -73,6 +77,13 @@ Accounts → Import results. Paste an array of records such as:
     "timestamp": "2026-01-01T12:00:00Z"
   }
 ]
+```
+
+CSV example (header names are required; quote values containing commas):
+
+```csv
+title,url,verdict,timestamp,submissionId
+Two Sum,https://leetcode.com/problems/two-sum/,Accepted,2026-01-01T12:00:00Z,sample-1
 ```
 
 Accepted verdicts ("Accepted", "AC", "OK") are marked completed. Others are attempted. Optional `submissionId` helps deduplicate records. Include timestamp to deduplicate repeated imports reliably; an omitted timestamp uses the import time. Official URLs must match the chosen platform. Imports are self-supplied evidence, not API verification. New references join the problem bank.
@@ -94,7 +105,7 @@ The server binds to loopback only. POSTs require the same-origin localhost heade
 
 ### Data model
 
-Local storage key `dsa-forge-v1`: preferences, active account IDs, account list, account+problem verdict records, account+problem+language draft text, notes, bookmarks, custom problem references, local activity events, and imported submission fingerprints. Local browser storage is origin-specific: use the same URL/port and export backups before clearing browsing data. For a different port use `python server.py --port 8766`, but existing browser data is scoped to the original origin.
+Local storage key `dsa-forge-v1` (preserved for backward compatibility): preferences and selected theme, checkpoints, timed sprint, active account IDs, account list, account+problem verdict records, account+problem+language draft text, notes, bookmarks, custom problem references, local activity events, and imported submission fingerprints. Curriculum updates migrate overlapping custom references to the new canonical problem where possible without overwriting an existing canonical draft/note. Legacy keys remain in exported backups; XP is recalculated from selected profiles. Local browser storage is origin-specific: use the same URL/port and export backups before clearing browsing data. For a different port use `python server.py --port 8766`, but existing browser data is scoped to the original origin.
 
 ### Extending the project
 
@@ -111,11 +122,11 @@ node tests/state.test.cjs
 node --check web/app.js
 ```
 
-Python tests exercise the full original solution bank, wrong-answer handling, the API adapter with mocked upstream results, and same-origin/disabled-runner checks. Node tests check view rendering functions, profile isolation, URL safety, import deduplication and verdict provenance. No real account is needed for these tests. Live Codeforces availability and official-platform submission must be tested from the user's own environment.
+Python tests exercise the full original solution bank, wrong-answer handling, the API adapter with mocked upstream results, and same-origin/disabled-runner checks. Node tests check view rendering functions, profile isolation, URL safety, CSV imports, import deduplication and verdict provenance, themes, six-stage progress, checkpoint scoring, XP, timed sessions and custom-reference migration. No real account is needed for these tests. Live Codeforces availability and official-platform submission must be tested from the user's own environment.
 
 ## Project limitations
 
-This is a deliberately local-first MVP, not a complete online judge or an automatic platform submission client. The initial bank is a curated starting set rather than a comprehensive copy of any A-Z sheet. Java/C/C++ drafts can be saved and submitted on the native platform, but only Python and JavaScript have local runnable drills. The app uses a simple code editor rather than a full language server. Custom external problems require a user-provided official URL. Imported historical records may be incomplete. No personal data is uploaded by default.
+This is a deliberately local-first MVP, not a complete online judge or an automatic platform submission client. The 288-problem curriculum is independently curated, not a copied A-Z sheet and not an exhaustive collection of every interview topic. Titles/reference URLs are curated and may change on their respective platforms. The external judge is authoritative. Java/C/C++ drafts can be saved and submitted on the native platform, but only Python and JavaScript have local runnable drills. The app uses a simple code editor rather than a full language server. Custom external problems require a user-provided official URL. Imported historical records may be incomplete. No personal data is uploaded by default. A sprint counts completions recorded within its time window on its selected profiles; it is not a proctored official contest. Theme palettes are independently designed; the project is not affiliated with any film franchise or training platform.
 
 ## License
 
